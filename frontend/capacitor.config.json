@@ -1,0 +1,9 @@
+{
+  "appId": "in.edu.scolibrary.app",
+  "appName": "SCO Lib",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}

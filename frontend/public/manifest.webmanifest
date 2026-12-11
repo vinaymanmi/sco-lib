@@ -1,0 +1,27 @@
+{
+  "id": "/",
+  "name": "SCO Lib – Shri Channaveereshwar Online Library",
+  "short_name": "SCO Lib",
+  "description": "Digital school library for Class 5 to Class 10 students: notes, previous question papers, model papers, and important questions.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#070b19",
+  "theme_color": "#4f46e5",
+  "categories": ["education", "books"],
+  "icons": [
+    {
+      "src": "/app-icon.jpg",
+      "sizes": "1024x1024",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "/app-icon.svg",
+      "sizes": "192x192 512x512 any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
