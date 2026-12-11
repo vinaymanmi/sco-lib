@@ -1,21 +1,52 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
   <defs>
-    <linearGradient id="bgGrad" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#17223b" />
-      <stop offset="100%" stop-color="#0d1324" />
+    <!-- Deep Sapphire-Indigo App Tile Gradient -->
+    <linearGradient id="scoBg" x1="24" y1="24" x2="488" y2="488" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1e1b4b" />
+      <stop offset="52%" stop-color="#312e81" />
+      <stop offset="100%" stop-color="#0b132b" />
     </linearGradient>
-    <linearGradient id="cyanGrad" x1="120" y1="120" x2="392" y2="392" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#67e8f9" />
-      <stop offset="55%" stop-color="#22d3ee" />
-      <stop offset="100%" stop-color="#6366f1" />
+
+    <!-- Ambient Radial Glow -->
+    <radialGradient id="scoAura" cx="50%" cy="44%" r="52%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.34" />
+      <stop offset="60%" stop-color="#6366f1" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#0b132b" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Border Rim Gradient -->
+    <linearGradient id="scoRim" x1="24" y1="24" x2="488" y2="488" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.7" />
+      <stop offset="50%" stop-color="#818cf8" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.55" />
     </linearGradient>
-    <linearGradient id="bookGrad" x1="160" y1="180" x2="352" y2="340" gradientUnits="userSpaceOnUse">
+
+    <!-- Book Left & Right Page Gradients -->
+    <linearGradient id="pageLeft" x1="120" y1="185" x2="256" y2="375" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#cbd5e1" />
+    </linearGradient>
+    <linearGradient id="pageRight" x1="256" y1="185" x2="392" y2="375" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#e0f2fe" />
-      <stop offset="50%" stop-color="#5eead4" />
-      <stop offset="100%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#7dd3fc" />
     </linearGradient>
-    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="6" result="blur" />
+
+    <!-- Vibrant Academic Ribbon / Orbit Gradient -->
+    <linearGradient id="orbitGrad" x1="100" y1="130" x2="412" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22d3ee" />
+      <stop offset="50%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#a78bfa" />
+    </linearGradient>
+
+    <!-- Golden Knowledge Spark Gradient -->
+    <linearGradient id="goldSpark" x1="256" y1="88" x2="256" y2="176" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fde68a" />
+      <stop offset="55%" stop-color="#fbbf24" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
       <feMerge>
         <feMergeNode in="blur" />
         <feMergeNode in="SourceGraphic" />
@@ -23,39 +54,65 @@
     </filter>
   </defs>
 
-  <!-- Rounded App Tile -->
-  <rect x="24" y="24" width="464" height="464" rx="108" fill="url(#bgGrad)" stroke="#2c3e66" stroke-width="4" />
+  <!-- Squircle Tile Base -->
+  <rect x="20" y="20" width="472" height="472" rx="116" fill="url(#scoBg)" stroke="url(#scoRim)" stroke-width="5" />
+  <rect x="20" y="20" width="472" height="472" rx="116" fill="url(#scoAura)" />
 
-  <!-- Orbit 1 (Vertical) -->
-  <ellipse cx="256" cy="256" rx="68" ry="165" stroke="url(#cyanGrad)" stroke-width="8" opacity="0.9" filter="url(#glow)" />
-  <!-- Orbit 2 (Tilted +55) -->
-  <ellipse cx="256" cy="256" rx="68" ry="165" transform="rotate(55 256 256)" stroke="#cbd5e1" stroke-width="7" opacity="0.85" />
-  <!-- Orbit 3 (Tilted -55) -->
-  <ellipse cx="256" cy="256" rx="68" ry="165" transform="rotate(-55 256 256)" stroke="#818cf8" stroke-width="7" opacity="0.85" />
+  <!-- Subtle Mathematical Coordinate Arcs -->
+  <circle cx="256" cy="264" r="168" stroke="#6366f1" stroke-opacity="0.22" stroke-width="2" stroke-dasharray="10 10" />
+  <ellipse cx="256" cy="264" rx="188" ry="86" transform="rotate(-22 256 264)" stroke="url(#orbitGrad)" stroke-width="6" stroke-opacity="0.72" />
+  <ellipse cx="256" cy="264" rx="188" ry="86" transform="rotate(22 256 264)" stroke="#22d3ee" stroke-width="4" stroke-opacity="0.35" />
 
-  <!-- Glowing Open Book -->
-  <g filter="url(#glow)">
+  <!-- Open Book Back Cover -->
+  <path
+    d="M114 212 C164 202 216 214 256 242 C296 214 348 202 398 212 L398 358 C348 348 296 360 256 384 C216 360 164 348 114 358 Z"
+    fill="#0ea5e9"
+    fill-opacity="0.28"
+    stroke="#38bdf8"
+    stroke-width="6"
+    stroke-linejoin="round"
+  />
+
+  <!-- Open Book Left Page -->
+  <path
+    d="M132 192 C178 186 222 198 256 228 L256 364 C222 338 178 326 132 332 Z"
+    fill="url(#pageLeft)"
+    stroke="#f8fafc"
+    stroke-width="3"
+    stroke-linejoin="round"
+  />
+
+  <!-- Open Book Right Page -->
+  <path
+    d="M380 192 C334 186 290 198 256 228 L256 364 C290 338 334 326 380 332 Z"
+    fill="url(#pageRight)"
+    stroke="#e0f2fe"
+    stroke-width="3"
+    stroke-linejoin="round"
+  />
+
+  <!-- Subtle Page Text / Math Lines -->
+  <path d="M156 232 C184 230 212 236 234 250" stroke="#6366f1" stroke-opacity="0.45" stroke-width="6" stroke-linecap="round" />
+  <path d="M156 262 C184 260 212 266 234 280" stroke="#6366f1" stroke-opacity="0.32" stroke-width="6" stroke-linecap="round" />
+  <path d="M156 292 C184 290 210 296 230 308" stroke="#6366f1" stroke-opacity="0.24" stroke-width="6" stroke-linecap="round" />
+
+  <path d="M356 232 C328 230 300 236 278 250" stroke="#0284c7" stroke-opacity="0.5" stroke-width="6" stroke-linecap="round" />
+  <path d="M356 262 C328 260 300 266 278 280" stroke="#0284c7" stroke-opacity="0.36" stroke-width="6" stroke-linecap="round" />
+  <path d="M356 292 C328 290 302 296 282 308" stroke="#0284c7" stroke-opacity="0.26" stroke-width="6" stroke-linecap="round" />
+
+  <!-- Center Spine Accent -->
+  <line x1="256" y1="228" x2="256" y2="366" stroke="#1e1b4b" stroke-opacity="0.35" stroke-width="5" stroke-linecap="round" />
+
+  <!-- Golden Bookmark Ribbon -->
+  <path d="M294 342 L294 406 L312 390 L330 406 L330 335 Z" fill="url(#goldSpark)" />
+
+  <!-- Rising Golden Knowledge Spark & Orbit Nodes -->
+  <g filter="url(#softGlow)">
     <path
-      d="M150 206 C192 206 232 218 256 238 C280 218 320 206 362 206 L362 328 C320 328 280 338 256 356 C232 338 192 328 150 328 Z"
-      fill="#14b8a6"
-      fill-opacity="0.16"
-      stroke="#2dd4bf"
-      stroke-width="6"
-      stroke-linejoin="round"
+      d="M256 92 C261 122 272 133 302 138 C272 143 261 154 256 184 C251 154 240 143 210 138 C240 133 251 122 256 92 Z"
+      fill="url(#goldSpark)"
     />
-    <path
-      d="M168 190 C206 190 236 204 256 226 C276 204 306 190 344 190 L344 314 C306 314 276 324 256 344 C236 324 206 314 168 314 Z"
-      fill="#0f172a"
-      fill-opacity="0.55"
-      stroke="url(#bookGrad)"
-      stroke-width="7"
-      stroke-linejoin="round"
-    />
-    <line x1="256" y1="226" x2="256" y2="344" stroke="#e0f2fe" stroke-width="6" stroke-linecap="round" />
+    <circle cx="96" cy="328" r="11" fill="#22d3ee" />
+    <circle cx="416" cy="200" r="10" fill="#a78bfa" />
   </g>
-
-  <!-- Orbiting Electrons -->
-  <circle cx="288" cy="118" r="13" fill="#22d3ee" filter="url(#glow)" />
-  <circle cx="122" cy="304" r="13" fill="#34d399" filter="url(#glow)" />
-  <circle cx="332" cy="364" r="13" fill="#818cf8" filter="url(#glow)" />
 </svg>

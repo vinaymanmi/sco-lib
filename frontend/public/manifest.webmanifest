@@ -12,12 +12,6 @@
   "categories": ["education", "books"],
   "icons": [
     {
-      "src": "/app-icon.jpg",
-      "sizes": "1024x1024",
-      "type": "image/jpeg",
-      "purpose": "any"
-    },
-    {
       "src": "/app-icon.svg",
       "sizes": "192x192 512x512 any",
       "type": "image/svg+xml",
